@@ -1,48 +1,63 @@
 # eco-energy-digital-twin
 
-A deterministic digital-twin runtime with state updates, telemetry snapshots, and invariant checks.
+A deterministic, bounded energy-system simulator. It models how a fixed demand and generation profile interacts with a battery, then records per-step state of charge, grid imports, and exports. It is a planning/demo model—not a live grid controller.
 
-## Domain
+## What it does
 
-This repository implements a concrete energy operations design around assets and meter-reading records.
+- Simulates up to 96 ordered energy intervals per scenario.
+- Applies battery capacity, charge/discharge limits, and round-trip efficiency.
+- Returns deterministic interval and aggregate energy balances.
+- Stores named results as local JSON records with atomic file replacement.
+- Exposes a small HTTP API and static project documentation.
 
-## Architecture
+No random inputs, external telemetry, control commands, or third-party services are used.
 
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
+## Run locally
 
-## API
-
-Start with:
+Requires Node.js 22 or newer; there are no runtime dependencies.
 
 ```powershell
 npm ci
+npm run lint
+npm test
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /assets`
-- `POST /assets`
+The service binds to `127.0.0.1:4173` by default. Set `PORT` to change the port and `ECO_DATA_DIR` to choose the local data directory.
 
-Example:
+## API
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/assets
+- `GET /health` — service status.
+- `GET /simulations` — saved simulation results.
+- `POST /simulations` — validate, simulate, and save one scenario.
+
+Example request:
+
+```json
+{
+  "id": "microgrid-day-1",
+  "demandKwh": [2, 6, 1],
+  "generationKwh": [5, 1, 1],
+  "batteryCapacityKwh": 2,
+  "initialSocKwh": 0,
+  "maxChargeKwh": 2,
+  "maxDischargeKwh": 1,
+  "roundTripEfficiency": 1
+}
 ```
 
-## Tests
+Send it to `http://127.0.0.1:4173/simulations` with `Content-Type: application/json`. IDs are unique. Profiles must have the same 1–96 entries; each energy value is finite and between 0 and 1,000,000 kWh. Initial charge cannot exceed capacity, and efficiency must be greater than zero and at most one. Requests are limited to 64 KiB.
 
-```powershell
-npm ci
-npm test
-npm run check
-```
+## Architecture
 
-## Scope
+- `src/energy-model.mjs` validates scenario inputs and performs the pure simulation.
+- `src/server.mjs` provides HTTP handling, bounded JSON input, serialized writes, and local persistence.
+- `test/server.test.mjs` covers energy balances, validation limits, persistence, duplicate submissions, and malformed/oversized requests.
+- `docs/architecture.md` explains the model and its boundaries; `docs/index.html` is the project-specific Pages landing page.
 
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+See [docs/architecture.md](docs/architecture.md) for calculation details.
+
+## Safety and scope
+
+This is a deterministic educational/planning model. It does not represent a complete electrical network, battery degradation, ramp constraints, tariffs, forecast uncertainty, or protection systems. It must not be used to control equipment or replace engineering review. The API has no authentication and is intended for local development only.
