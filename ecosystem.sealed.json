@@ -1,0 +1,8 @@
+{
+  "algorithm": "aes-256-gcm",
+  "repository": "eco-energy-digital-twin",
+  "iv": "EQVTI38VjxIQiN1S",
+  "authTag": "GfJMpnXArOMSsU6tf1SlEw",
+  "ciphertext": "OSVYaa82QltF9VtYEIkQo6X_IKRjaxoOF4YgqPQbRZnnXNJl5L_mwOTY3usszgzd1VT2-2uE2R7Jxm77NnLHhl0Wf4Kz_2B9VyqoLekeu-Db2y6PXA3anQ8f7A-wrYdL_7vdNT0pvySR6bvQwPqRn2dwujwwWq3FeHFd8dHHjtZqmd2-xmp_UHFbw5WMAoaXYePfGLOK06aavicRbPG8_1RH5XxA13pIaZgVVZuybY1UbVHpMFZ9e6FxmveFCuQB5MOcpM9yWFgRPPRkindGiuPuWXqk-VqhgoBVnMt0DU-XXjU51acR6xeIA5kwCWp6gkIDl2nAPAgO8dyc8RRux8jFbS3OAluMOgGhn8-Bg6u__VkmlSzWSaKceCsuVCBv5iwMPGDRnKm1rFFv83gqWk4lSJ9hpNXVT451WJpAKW6D4K9ikjBgzpS2mn-kWTdbHohHBD33zYEOd7xD2RSKt_WU3n0eCmErWL7a-lH8IVSssvh2rGu-SpaPU9dkfEoflcPL4QenX21w5d_99V_X1MYJwUaMFoV0nQW-dMS9F0iTlVEiHgYpZK9M9Fpw83kouM-3dL8Vk39OYLZzMpSj33qJKwVc11XYEedHHRzFrUAUmcoqe7lRYx1AOrSRNxrHbRQk6KRjqddhwK-lZbL6dtgACk8RO6c04TXm6hBeJFaHnz7jFFx2RPutNtvpXEIJCDFy3pATFlwX-mJx0cD8Prd8v0le7lf1HMpXfR8TOFfnx0MQWbowIkjjWA",
+  "encryptedAt": "2026-12-11T06:53:08.877Z"
+}
