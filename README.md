@@ -75,13 +75,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 🌿 Project and live website
+## ⚡️ 🔌 🪞 🧬 🧰 🧁 🦋 Energy Digital Twin
 
-**Energy Digital Twin** - Deterministic battery storage simulation with bounded state and local result history.
+**About:** Deterministic battery storage simulation with bounded state and local result history.
 
 🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-energy-digital-twin/](https://simoouahbighalinoa.github.io/eco-energy-digital-twin/)
 
-🌍 This repository is part of ECO-SYS. Developers, researchers, educators, and community members are invited to explore the project, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
 
 ✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
